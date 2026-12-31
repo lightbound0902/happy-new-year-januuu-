@@ -1,0 +1,311 @@
+# For most projects, this workflow file will not need changing; you simply need
+# to commit it to your repo<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year 2027, Puhobi! 💖</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: radial-gradient(circle at bottom, #1b0a2a 0%, #05020a 100%);
+      overflow: hidden;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+    }
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+    .card {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 192, 203, 0.3);
+      box-shadow: 0 0 40px rgba(255, 105, 180, 0.25);
+      max-width: 90%;
+      width: 480px;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffb6c1;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 2.8rem;
+      line-height: 1.2;
+      background: linear-gradient(45deg, #ffd700, #ff80ab, #ffd700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      text-shadow: 0 0 25px rgba(255, 128, 171, 0.4);
+    }
+    .name {
+      font-size: 2.2rem;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff1493;
+    }
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #f3e5f5;
+      margin-bottom: 24px;
+    }
+    button {
+      background: linear-gradient(45deg, #ff4081, #ffd700);
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      color: #111;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(255, 64, 129, 0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover {
+      transform: scale(1.06);
+      box-shadow: 0 6px 25px rgba(255, 215, 0, 0.7);
+    }
+    .secret-note {
+      display: none;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 105, 180, 0.15);
+      border: 1px solid rgba(255, 182, 193, 0.4);
+      font-size: 1rem;
+      color: #ffe4ec;
+      animation: fadeIn 0.8s ease forwards;
+    }
+    .signature {
+      margin-top: 22px;
+      font-size: 1.05rem;
+      color: #ffd700;
+      font-style: italic;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div class="card">
+    <div class="badge">✨ Welcome 2027 ✨</div>
+    <h1>Happy New Year</h1>
+    <div class="name">My Puhobi 💖</div>
+    <p>
+      May 2027 bring you endless smiles, warm hugs, sparkling dreams, and all the happiness your heart deserves.
+    </p>
+    <button onclick="revealGift()">Open Your Gift 🎁</button>
+    <div id="secret" class="secret-note">
+      Thank you for being so special to me. No matter how many years pass, I’m always cheering for you and lucky to have you in my life. Happy 2027, Puhobi! 💫<br>
+      <strong>— Always yours, Ayush</strong>
+    </div>
+    <div class="signature">With love, Ayush 💖</div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 1.5;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.015 + 0.008;
+        this.size = Math.random() * 3 + 1.5;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.04;
+        this.alpha -= this.decay;
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function launchFirework(x, y) {
+      const colors = ['#ff4081', '#ffd700', '#ff80ab', '#e040fb', '#00e5ff', '#fff'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 65; i++) {
+        particles.push(new Particle(x, y, color));
+      }
+    }
+
+    function revealGift() {
+      document.getElementById('secret').style.display = 'block';
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          launchFirework(
+            Math.random() * canvas.width,
+            Math.random() * (canvas.height * 0.5)
+          );
+        }, i * 250);
+      }
+    }
+
+    function animate() {
+      ctx.fillStyle = 'rgba(10, 4, 20, 0.2)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((p, idx) => {
+        if (p.alpha <= 0) particles.splice(idx, 1);
+        else { p.update(); p.draw(); }
+      });
+
+      if (Math.random() < 0.04) {
+        launchFirework(Math.random() * canvas.width, Math.random() * (canvas.height * 0.6));
+      }
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('click', (e) => launchFirework(e.clientX, e.clientY));
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    animate();
+  </script>
+</body>
+</html>
+sitory.
+#
+# You may wish to alter this file to override the set of languages analyzed,
+# or to provide custom queries or build logic.
+#
+# ******** NOTE ********
+# We have attempted to detect the languages in your repository. Please check
+# the `language` matrix defined below to confirm you have the correct set of
+# supported CodeQL languages.
+#
+name: "CodeQL Advanced"
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  schedule:
+    - cron: '24 20 * * 3'
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    # Runner size impacts CodeQL analysis time. To learn more, please see:
+    #   - https://gh.io/recommended-hardware-resources-for-running-codeql
+    #   - https://gh.io/supported-runners-and-hardware-resources
+    #   - https://gh.io/using-larger-runners (GitHub.com only)
+    # Consider using larger runners or machines with greater resources for possible analysis time improvements.
+    runs-on: ${{ (matrix.language == 'swift' && 'macos-latest') || 'ubuntu-latest' }}
+    permissions:
+      # required for all workflows
+      security-events: write
+
+      # required to fetch internal or private CodeQL packs
+      packages: read
+
+      # only required for workflows in private repositories
+      actions: read
+      contents: read
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        # CodeQL supports the following values keywords for 'language': 'actions', 'c-cpp', 'csharp', 'go', 'java-kotlin', 'javascript-typescript', 'python', 'ruby', 'rust', 'swift'
+        # Use `c-cpp` to analyze code written in C, C++ or both
+        # Use 'java-kotlin' to analyze code written in Java, Kotlin or both
+        # Use 'javascript-typescript' to analyze code written in JavaScript, TypeScript or both
+        # To learn more about changing the languages that are analyzed or customizing the build mode for your analysis,
+        # see https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/customizing-your-advanced-setup-for-code-scanning.
+        # If you are analyzing a compiled language, you can modify the 'build-mode' for that language to customize how
+        # your codebase is analyzed, see https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/codeql-code-scanning-for-compiled-languages
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v7
+
+    # Add any setup steps before running the `github/codeql-action/init` action.
+    # This includes steps like installing compilers or runtimes (`actions/setup-node`
+    # or others). This is typically only required for manual builds.
+    # - name: Setup runtime (example)
+    #   uses: actions/setup-example@v1
+
+    # Initializes the CodeQL tools for scanning.
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@v4
+      with:
+        languages: ${{ matrix.language }}
+        build-mode: ${{ matrix.build-mode }}
+        # If you wish to specify custom queries, you can do so here or in a config file.
+        # By default, queries listed here will override any specified in a config file.
+        # Prefix the list here with "+" to use these queries and those in the config file.
+
+        # For more details on CodeQL's query packs, refer to: https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-code-scanning#using-queries-in-ql-packs
+        # queries: security-extended,security-and-quality
+
+    # If the analyze step fails for one of the languages you are analyzing with
+    # "We were unable to automatically build your code", modify the matrix above
+    # to set the build mode to "manual" for that language. Then modify this step
+    # to build your code.
+    # ℹ️ Command-line programs to run using the OS shell.
+    # 📚 See https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsrun
+    - name: Run manual build steps
+      if: matrix.build-mode == 'manual'
+      shell: bash
+      run: |
+        echo 'If you are using a "manual" build mode for one or more of the' \
+          'languages you are analyzing, replace this with the commands to build' \
+          'your code, for example:'
+        echo '  make bootstrap'
+        echo '  make release'
+        exit 1
+
+    - name: Perform CodeQL Analysis
+      uses: github/codeql-action/analyze@v4
+      with:
+        category: "/language:${{matrix.language}}"
